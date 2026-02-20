@@ -1,22 +1,27 @@
-from sr.robot3 import Robot
+#monty hall problem 
 
-robot = Robot()
+import random 
+correct=0
+incorrect=0
+chosendoor=""
+doors = ["A","B","C"]
 
-# Start moving
-robot.motor_board.motors[0].power = 1
-robot.motor_board.motors[1].power = 1
+for i in range(100):
+	gooddoor=random.select(doors)
+	chosendoor=random.select(doors)
+	otherdoors=[]
+	for j in doors:
+		if j!=chosendoor:
+			otherdoors.append(j)
+	for k in otherdoors:
+		if k!=gooddoor:
+			otherdoors.del(k)
+		break
+	for l in otherdoors:
+		chosendoor=l
+	if chosendoor==gooddoor:
+		correct+=1
+	else:
+		incorrect+=1
 
-# Keep checking distance while moving
-while True:
-    distance = robot.arduino.ultrasound_measure(6, 7)  # in mm
-    print(f"Right ultrasound distance: {distance / 1000:.2f} meters")
-
-    # Stop if object is too close
-    if distance < 650:  # 700 mm = 0.7 m
-        robot.motor_board.motors[0].power = 0
-        robot.motor_board.motors[1].power = 0
-        print("Wall detected! Stopping.")
-        break
-
-    robot.sleep(0.1)  # small delay to prevent spam
-
+print("Correct:",str(correct), Incorrect:",str(incorrect), "Percentage correct: ", str((correct/incorrect)*100))
